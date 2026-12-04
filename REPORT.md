@@ -75,14 +75,12 @@ AI 文本检测的主流做法有两类：一类基于**困惑度与爆发度**�
 | D2 爆发度 | 0.67 | 0.05 | 0.00 | 0.00 | 0.00 | 0.00 |
 | D3 文体 + LR | 0.99 | 0.05 | 1.00 | 1.00 | 0.90 | +0.10 |
 
-D1 具体是：10 个主题里 5 个在 formal 下被判 AI、9 个在 casual 下被判 AI。逐条看，5 个主题（双语教育、博物馆数字化、图书馆、体育分析、语言消亡）从"不判"变成"判"，另有 1 个（医学影像）反向从"判"变成"不判"。方向不是整齐一致的，这正是区间触零的原因。
-
-配对 bootstrap（2000 次）给出风格差的 95% 区间 **[−0.80, 0.00]**。以下所有解释都应带着这个限定读。
+D1 具体是：10 个主题里 5 个在 formal 下被判 AI、9 个在 casual 下被判 AI。逐条看，5 个主题（双语教育、博物馆数字化、图书馆、体育分析、语言消亡）从"不判"变成"判"，另有 1 个（医学影像）反向从"判"变成"不判"。方向不是整齐一致的，这正是区间触零的原因。配对 bootstrap（2000 次）给出风格差的 95% 区间 **[−0.80, 0.00]**，上界触零 —— 方向一致，但在 n=10 的配对规模下不足以称之为显著。以下所有解释都应带着这个限定读。
 
 **读法。**
 
 - **D1 的方向是反直觉的**：不是学术体更容易被判 AI，而是**口语体**。原因见第 5 节。
-- **D2 在这批数据上零检出**，原因比"信号弱"更具体。方向其实是对的：AI 三档的句长 CV 中位数分别是 0.32 / 0.42 / 0.49，低于人类的 0.62，说明 AI 文本确实更均匀。问题是**人类侧存在句长完全一致的段落**（CV = 0.00，见第 7 节），而检测器用的分数是 1/CV，于是这一段把 95 分位阈值推到了 10 的 9 次方量级。阈值一旦爆炸，后面任何正常文本（1/CV 约在 1-6）都不可能越过它。
+- **D2 在这批数据上零检出**，原因比"信号弱"更具体。方向其实是对的：AI 三档的句长 CV 中位数分别是 0.32 / 0.42 / 0.49，低于人类的 0.62，说明 AI 文本确实更均匀。问题是**人类侧存在句长完全一致的段落**（CV = 0.00，见第 7 节），而检测器用的分数是 1/CV，于是这一段把 95 分位阈值推到了 10 的 9 次方量级。阈值一旦爆炸，后面任何正常文本（1/CV 约在 1–6）都不可能越过它。
 
   这不是"爆发度理论错了"，而是一个更实际的教训：**只要人类基线里有一个退化样本，这类比值型信号就会整体失效，而 AUC 仍然显示 0.67，看起来"有点用"。**
 
@@ -131,6 +129,8 @@ MTLD 这一项值得单独说，因为它的方向和常识相反。常识是"AI
 
 可行的改法不是"提高准确率"，而是**改变报告方式**：不输出单个概率，而输出①分层判定率（在不同文体上分别多准）②触发判定的具体特征③在缺乏人类同文体基线时明确声明"无法判断"。
 
+这与平台治理研究的发现同构。Policy & Internet Conference 2026（悉尼大学与北京大学合办）的三项研究指向同一个结构性问题：Mutu 与 Pătraș 统计欧盟 DSA 强制公开的审核解释，发现 AliExpress 与 Temu 超过 89% 的审核决定是自动做出的，且多数平台以自身服务条款而非违法性作为行动依据（摘要 31，p.33）；Mattos、Salles 与 Santini 研究巴西 2024 市政选举政治广告，发现平台公开承诺停投与实际仍在投放之间的差距，称之为"透明洗白"（transparency washing，摘要 46，p.56）；Tang 与 Koskie 分析 2020–2025 年 18 份建立公众对生成式 AI 信任的企业与政府文件，发现内容强调创新与竞争力、给普通用户的具体保障很少，称之为"象征性监管"（symbolic regulation，摘要 14，p.15）。把 AI 文本检测器用于处分或拒稿时，缺的正是这三样东西：分层证据、可争辩的通道、实质而非象征的透明。牛津—联合国 AI 法治课程材料把后者概括为 remedy gap——当事人需要获得解释、提出异议、人工复核三条通道（课程材料口径，非成文法表述）。
+
 ## 9 复现
 
 ```bash
@@ -146,3 +146,8 @@ python -m unittest discover -s tests
 - Liang, W. et al. (2023). GPT detectors are biased against non-native English writers. *Patterns*.
 - McCarthy, P. M., & Jarvis, S. (2010). MTLD, vocd-D, and HD-D: A validation study of sophisticated approaches to lexical diversity assessment. *Behavior Research Methods*.
 - Biber, D. (1988). *Variation across Speech and Writing*.
+- Mutu, A., & Pătraș, L. (2026). Platform power and content moderation in global digital marketplaces. In K. Liu (Ed.), *Book of abstracts: Policy & Internet Conference 2026* (p. 33). Westphalia Press.
+- Mattos, B., Salles, D., & Santini, R. M. (2026). Burying the evidence? Platform regulation on political advertising in Brazil and their implications for transparency. In K. Liu (Ed.), *Book of abstracts: Policy & Internet Conference 2026* (p. 56). Westphalia Press.
+- Tang, W., & Koskie, T. (2026). Performing trust: Symbolic policies in regulating generative AI in the U.S. In K. Liu (Ed.), *Book of abstracts: Policy & Internet Conference 2026* (p. 15). Westphalia Press.
+- Liu, K. (Ed.). (2026). *Book of abstracts: Policy & Internet Conference 2026*. Westphalia Press. ISBN 9798147188361.
+- Liu, K., & Carroll, D. (2026). *Policy & Internet Conference 2026: Conference report*. Policy Studies Organization. DOI 10.5281/zenodo.24632383（该 DOI 在作者环境未能解析，待核验）。
