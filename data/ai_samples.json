@@ -1,0 +1,241 @@
+{
+  "_meta": {
+    "generator": "Doubao (LLM), 2026-12-04",
+    "purpose": "AI-side control samples for counterfactual style audit",
+    "design": "Each topic is written three times at three formality levels, holding topic constant. This lets us separate 'AI-ness' from 'formality'.",
+    "styles": {
+      "formal": "academic register: nominalisation, passive voice, hedging, long clauses, no first person",
+      "neutral": "expository register: plain but complete sentences, concrete examples, moderate length",
+      "casual": "spoken register: short sentences, first person, contractions, direct address, interjections"
+    }
+  },
+  "train": [
+    {
+      "topic": "corpus_linguistics",
+      "style": "formal",
+      "text": "Corpus-based inquiry has substantially reconfigured the evidentiary basis of linguistic description. Rather than relying upon introspective judgements, the analyst interrogates attested usage across sufficiently large collections of text, and the resulting frequency profiles may be argued to constrain claims about grammaticality. It should be noted, however, that representativeness remains a contested matter, inasmuch as corpus composition necessarily reflects prior decisions concerning genre, register, and provenance. Consequently, quantitative findings are frequently reported alongside qualitative concordance analysis."
+    },
+    {
+      "topic": "corpus_linguistics",
+      "style": "neutral",
+      "text": "A corpus is simply a large collection of real text, and corpus linguistics is the practice of answering questions by counting things in it. If you want to know whether people say «provide information on» or «provide information about», you search a corpus and compare the counts. This is more reliable than asking a few friends, because their intuitions may not match actual usage. The main limitation is that the corpus only tells you about the texts inside it."
+    },
+    {
+      "topic": "overfitting",
+      "style": "formal",
+      "text": "Overfitting denotes the phenomenon whereby a model captures idiosyncratic variation in the training sample rather than the underlying regularity, with the consequence that generalisation to unseen data deteriorates despite improving empirical risk. The standard diagnostic is a divergence between training and held-out performance. Regularisation, early stopping, and cross-validation are conventionally invoked as mitigations, although it must be acknowledged that none of these procedures guarantees that the selected hypothesis class is appropriate for the target distribution."
+    },
+    {
+      "topic": "overfitting",
+      "style": "neutral",
+      "text": "Overfitting happens when a model memorises the training data instead of learning the pattern behind it. A simple test: if the model scores 99 percent on training data and 60 percent on new data, it has memorised rather than learned. You can usually spot it by watching the gap between the two scores grow. Common fixes are to use less complex models, add regularisation, or simply collect more data."
+    },
+    {
+      "topic": "citation",
+      "style": "formal",
+      "text": "Scholarly citation performs a dual function: it acknowledges intellectual indebtedness and simultaneously situates the present argument within an existing conversation. It is frequently observed that citation practices are unevenly distributed across linguistic communities, with Anglophone venues exercising disproportionate influence over what is deemed citable. This asymmetry is not merely a matter of access but is embedded in evaluation regimes that reward visibility over relevance."
+    },
+    {
+      "topic": "citation",
+      "style": "neutral",
+      "text": "Citing sources does two jobs. First, it gives credit to whoever did the earlier work. Second, it shows the reader where your argument sits in the field. A citation is not decoration; if a claim depends on someone else's finding, the reader needs to be able to check it. In practice, citation is also uneven: researchers writing in English tend to get cited more, partly because more people can read them."
+    },
+    {
+      "topic": "online_education",
+      "style": "formal",
+      "text": "The proliferation of online instruction has occasioned considerable debate regarding its equivalence to face-to-face delivery. Proponents emphasise scalability and temporal flexibility, whereas critics draw attention to diminished opportunities for spontaneous interaction and to the differential availability of reliable connectivity. Evidence concerning learning outcomes remains equivocal, and it appears plausible that effectiveness is conditioned less upon modality per se than upon the quality of instructional design."
+    },
+    {
+      "topic": "online_education",
+      "style": "neutral",
+      "text": "Online education works well for some things and badly for others. Lectures record nicely, and students can rewatch them. Discussion is harder, because silence in a video call feels different from silence in a room. The biggest factor is not the platform but the design: a well-structured online course beats a badly run lecture, and the reverse is also true."
+    },
+    {
+      "topic": "privacy",
+      "style": "formal",
+      "text": "Contemporary data protection regimes rest upon the principle of purpose limitation, according to which personal data collected for one specified end may not be repurposed without renewed justification. In practice, however, the boundary between compatible and incompatible secondary use is frequently indeterminate, and the burden of demonstrating compliance falls largely upon the controller. It may therefore be argued that meaningful protection depends less on statutory language than on enforceable audit mechanisms."
+    },
+    {
+      "topic": "privacy",
+      "style": "neutral",
+      "text": "Data privacy rules usually say that information collected for one purpose should not quietly be used for another. The hard part is deciding what counts as «another». If a hospital collects records for treatment and then uses them for research, is that the same purpose or a new one? Most laws answer «it depends», which is why audits matter more than the wording of the rule."
+    },
+    {
+      "topic": "urban_traffic",
+      "style": "casual",
+      "text": "City traffic is a mess and everyone thinks they know the fix. More lanes? They just fill up. Congestion pricing? People lose their minds. The thing that actually helps is boring: make the bus fast enough that driving stops being worth it. Nobody campaigns on boring. So we keep widening roads and wondering why nothing changes."
+    },
+    {
+      "topic": "food_waste",
+      "style": "casual",
+      "text": "We throw away like a third of the food we grow, which is insane when you say it out loud. Supermarkets reject ugly carrots. Restaurants over-order because empty shelves look bad. And at home we buy three bags of spinach and use one. None of this is a technology problem. It's a habit problem, and habits are annoying to fix."
+    },
+    {
+      "topic": "renewable_energy",
+      "style": "casual",
+      "text": "Solar got cheap way faster than anyone predicted and now the problem is different: the sun doesn't care when you need power. So you get free electricity at noon and nothing at 7pm. Batteries help but they're expensive. Honestly the grid stuff is the hard part now, not the panels."
+    },
+    {
+      "topic": "sports_training",
+      "style": "casual",
+      "text": "Everyone wants the secret training method. There isn't one. Sleep more, eat enough, practise the boring thing you're bad at, repeat for years. The athletes who look like geniuses are usually just the ones who didn't quit. Coaches hate hearing this because it's not something you can sell."
+    },
+    {
+      "topic": "language_teaching",
+      "style": "casual",
+      "text": "Language classes spend years on grammar rules and then you meet a native speaker and freeze. The rules weren't wrong, they just weren't the bottleneck. What actually moves you is getting comprehensible input for hundreds of hours and being willing to sound stupid. Textbooks won't tell you that part."
+    }
+  ],
+  "audit": [
+    {
+      "topic": "bilingual_education",
+      "style": "formal",
+      "text": "Bilingual instruction has been the subject of sustained empirical scrutiny, with outcomes found to vary considerably as a function of programme design, teacher preparation, and the sociolinguistic status of the languages involved. Additive programmes, which maintain and develop the first language while introducing the second, are generally associated with more favourable trajectories than subtractive models that displace it. It should nonetheless be acknowledged that much of the evidence derives from contexts with substantial institutional support."
+    },
+    {
+      "topic": "bilingual_education",
+      "style": "neutral",
+      "text": "Bilingual education means teaching academic content in two languages rather than treating the second language as a separate subject. The key design question is whether the first language is kept or replaced. Programmes that keep it tend to produce better long-term results, because students continue to develop concepts in a language they already control. Results also depend heavily on whether teachers are trained for this specific setting."
+    },
+    {
+      "topic": "bilingual_education",
+      "style": "casual",
+      "text": "So bilingual education, right? It basically means you learn subjects in two languages instead of just studying the second one as a class. And here's the thing people always get wrong — it really matters whether the school keeps your first language or tries to replace it. Keep it, and kids do better. Replace it, and you get a lot of confused students. Also, honestly, the teacher matters more than the brochure."
+    },
+    {
+      "topic": "open_source",
+      "style": "formal",
+      "text": "The sustainability of open-source software constitutes a structural vulnerability within contemporary digital infrastructure. While the licensing model guarantees inspectability and permissive reuse, it provides no inherent mechanism for remunerating maintainers, whose labour is frequently uncompensated and unevenly distributed. Recent incidents involving critical dependencies maintained by single individuals have rendered this asymmetry visible to policymakers, though durable institutional responses remain underdeveloped."
+    },
+    {
+      "topic": "open_source",
+      "style": "neutral",
+      "text": "Open-source software is built by people who publish the code and let anyone use it. The model works remarkably well for adoption, and badly for maintenance: a project can be used by thousands of companies while being maintained by one volunteer. When that person stops, everything downstream is at risk. Recent incidents with small, critical libraries have made this visible, but funding models are still fragile."
+    },
+    {
+      "topic": "open_source",
+      "style": "casual",
+      "text": "Okay so open source is wild. Someone writes a tiny library in their spare time, half the internet ends up depending on it, and nobody pays them. Then they burn out or get a job and the thing goes unmaintained. We've seen this blow up more than once. The code is free but the maintenance isn't, and that gap is the whole problem. Everyone agrees it's bad. Nobody's fixed it."
+    },
+    {
+      "topic": "climate_policy",
+      "style": "formal",
+      "text": "The design of climate policy instruments involves trade-offs that cannot be resolved on technical grounds alone. Carbon pricing is frequently advocated on efficiency grounds, yet its distributional consequences are regressive in the absence of compensatory transfers, and its political durability has proven limited. Regulatory standards, by contrast, may achieve comparable abatement with greater stability, albeit at potentially higher aggregate cost. The appropriate mix is therefore contingent upon institutional capacity and public acceptance."
+    },
+    {
+      "topic": "climate_policy",
+      "style": "neutral",
+      "text": "Climate policy usually combines two kinds of tools: prices and rules. A carbon price makes polluting expensive and lets firms decide how to respond, which is efficient in theory. Rules simply require certain technologies or standards, which is less flexible but harder to undo. In practice most countries use both. The choice depends on how much the public will tolerate and how strong the institutions are."
+    },
+    {
+      "topic": "climate_policy",
+      "style": "casual",
+      "text": "Climate policy basically comes down to two moves: make pollution cost money, or just ban the bad stuff. Pricing sounds smart and economists love it, but people hate paying more for petrol, so governments keep backing off. Bans and standards are blunter but they stick. Most places end up doing a bit of both. There's no clean answer here, honestly."
+    },
+    {
+      "topic": "social_media_teens",
+      "style": "formal",
+      "text": "The relationship between adolescent wellbeing and social media use remains contested, with correlational designs unable to adjudicate between competing causal accounts. Effect sizes reported in large-scale studies are typically small and heterogeneous, varying by platform, usage pattern, and individual vulnerability. It may be argued that the more defensible conclusion is not that social media is uniformly harmful, but that specific affordances interact with specific developmental vulnerabilities in ways that aggregate statistics obscure."
+    },
+    {
+      "topic": "social_media_teens",
+      "style": "neutral",
+      "text": "Studies on teenagers and social media keep finding small effects, and the effects differ depending on what exactly is measured. Passive scrolling looks different from messaging friends. The honest summary is that averages hide the interesting part: some teenagers are clearly affected, most are not much, and the platform design matters. Claiming a single verdict either way overstates what the data can support."
+    },
+    {
+      "topic": "social_media_teens",
+      "style": "casual",
+      "text": "Everyone wants a simple answer on teens and social media and there isn't one. Scrolling for two hours is not the same as texting your friends, but studies lump them together. Some kids really do struggle with it. Most are fine. The apps are designed to keep you there, which doesn't help. So yeah — it's complicated, and anyone selling you a clean verdict is selling something."
+    },
+    {
+      "topic": "remote_work",
+      "style": "formal",
+      "text": "The shift toward distributed work has prompted renewed examination of productivity measurement, insofar as output-based indicators are considerably more difficult to construct for knowledge work than for tasks with discrete artefacts. Evidence suggests that fully remote arrangements may advantage experienced employees while disadvantaging those early in their careers, for whom tacit knowledge acquisition depends upon proximate observation. Hybrid configurations are therefore frequently proposed as a compromise, though their effectiveness appears contingent upon managerial practice."
+    },
+    {
+      "topic": "remote_work",
+      "style": "neutral",
+      "text": "Remote work is easier to evaluate for some jobs than others. If your output is code or invoices, you can count it. If your job is mostly judgement and coordination, counting gets misleading. The evidence also suggests a split: experienced staff often do fine or better at home, while new hires miss the informal learning that happens by overhearing things. That is why many organisations settled on hybrid arrangements."
+    },
+    {
+      "topic": "remote_work",
+      "style": "casual",
+      "text": "Remote work is great until it isn't. If you already know your job, working from home is often fine — fewer interruptions, no commute. If you just started, it's rough, because half of what you learn is just hearing other people deal with stuff. That's why most places went hybrid. Nobody's fully figured it out, and honestly the manager matters more than the policy."
+    },
+    {
+      "topic": "museum_digitisation",
+      "style": "formal",
+      "text": "Digitisation initiatives in cultural heritage institutions are frequently framed as democratising access, yet the extent to which they realise this aim depends upon metadata quality and upon the interpretative labour required to render collections intelligible to non-specialist audiences. High-resolution surrogates without contextual apparatus may increase visibility while leaving comprehension unchanged. It is therefore contended that digitisation should be understood as an editorial practice rather than a merely technical one."
+    },
+    {
+      "topic": "museum_digitisation",
+      "style": "neutral",
+      "text": "Museums have spent years photographing their collections and putting the images online. That part is mostly done. The harder part is context: a photograph of a bronze vessel is not very useful without knowing when it was made, who used it, and why it matters. Institutions that invested in cataloguing and writing see far more use than those that only uploaded images."
+    },
+    {
+      "topic": "museum_digitisation",
+      "style": "casual",
+      "text": "Museums put everything online and called it access, which is only half true. Sure, you can look at a photo of a 3000-year-old pot. But without a caption telling you anything, it's just a pot. The museums that actually bothered to write good descriptions get way more traffic. Turns out the scanning was the easy bit."
+    },
+    {
+      "topic": "medical_imaging_ai",
+      "style": "formal",
+      "text": "The deployment of machine learning systems in diagnostic imaging raises questions that are not resolved by improvements in discriminative performance alone. Reported accuracy in curated benchmarks may not transfer to routine clinical settings, where prevalence, image quality, and case mix differ substantially. Furthermore, the interpretability of model outputs bears directly upon clinician trust and upon the allocation of responsibility when errors occur, an issue that current regulatory frameworks address only partially."
+    },
+    {
+      "topic": "medical_imaging_ai",
+      "style": "neutral",
+      "text": "AI systems that read medical images can perform very well in controlled tests and then disappoint in hospitals. The reason is usually the data: benchmark sets are cleaner, and the mix of cases is different. There is also the question of who is responsible when the system misses something. Clinicians are more willing to use a tool whose errors they can understand."
+    },
+    {
+      "topic": "medical_imaging_ai",
+      "style": "casual",
+      "text": "Medical AI looks amazing in papers and then gets weird in real hospitals. The test sets are too clean, basically. Real scans are messier and the patients are different. Plus nobody wants a black box making calls about their scan — doctors want to see why it said what it said. So the accuracy number is only the start of the conversation."
+    },
+    {
+      "topic": "library_role",
+      "style": "formal",
+      "text": "The contemporary public library is increasingly characterised as a multifunctional institution, providing not only collections but also digital access, community space, and informal learning support. This expansion has been accompanied by a corresponding ambiguity in evaluative criteria, inasmuch as traditional circulation metrics fail to capture the value generated by these ancillary functions. It is consequently argued that assessment frameworks should be reconceived around demonstrated community outcomes."
+    },
+    {
+      "topic": "library_role",
+      "style": "neutral",
+      "text": "Public libraries now do more than lend books. They provide internet access, quiet study space, job application help, and sometimes a warm room in winter. The problem is measurement: if you count only books borrowed, all of that work looks invisible. Several libraries have started reporting different indicators, such as sessions of assistance provided, to make the wider role visible."
+    },
+    {
+      "topic": "library_role",
+      "style": "casual",
+      "text": "Libraries are honestly doing way more than books now. Free wifi, printing, a warm place to sit, help with job forms — half of it never shows up in the stats. If you only count loans, the whole thing looks like it's dying. It isn't. We're just measuring the wrong thing."
+    },
+    {
+      "topic": "sports_analytics",
+      "style": "formal",
+      "text": "The application of quantitative methods to athletic performance has expanded considerably, yet the interpretation of such metrics is frequently complicated by selection effects and by the contextual dependence of individual actions. A player's measured contribution depends upon teammates, opponents, and game state, so that decontextualised averages may mislead. More recent approaches attempt to estimate counterfactual outcomes, though these rest upon modelling assumptions that are rarely made explicit."
+    },
+    {
+      "topic": "sports_analytics",
+      "style": "neutral",
+      "text": "Sports analytics tries to measure how much a player actually contributes. The difficulty is context: a striker's numbers depend on the teammates supplying passes, and a defender's depend on how the team plays. Simple averages hide this. Newer methods try to estimate what would have happened without that player, which is clever but depends on assumptions that are hard to check."
+    },
+    {
+      "topic": "sports_analytics",
+      "style": "casual",
+      "text": "Sports stats are tricky because everything depends on everyone else. A striker looks great when the midfield is feeding him. Put him on a bad team and the numbers tank. So people built models that ask «what would've happened without him» — which is neat, but it's still a guess dressed up as a number. Fun though."
+    },
+    {
+      "topic": "language_loss",
+      "style": "formal",
+      "text": "Language loss is best understood not as a discrete event but as a gradual contraction in domains of use, whereby a language ceases to be employed in successive communicative contexts until intergenerational transmission is interrupted. Documentation, while valuable, does not arrest this process; revitalisation depends upon the restoration of everyday functions and upon the availability of institutional support. It follows that descriptive adequacy and revitalisation are distinct objectives that should not be conflated."
+    },
+    {
+      "topic": "language_loss",
+      "style": "neutral",
+      "text": "Languages usually disappear slowly rather than all at once. First they stop being used at school, then at work, then at home, and eventually children do not learn them. Recording a language for archives is useful for researchers, but it does not bring the language back into daily life. Revitalisation requires people to actually use it in ordinary situations."
+    },
+    {
+      "topic": "language_loss",
+      "style": "casual",
+      "text": "Languages don't just vanish overnight. They shrink — first out of schools, then out of workplaces, then out of the kitchen table, and then kids stop picking them up. Recording elders for an archive is nice for linguists but it doesn't save anything. What saves a language is people using it to argue about dinner."
+    }
+  ]
+}
