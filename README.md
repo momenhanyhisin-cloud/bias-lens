@@ -1,0 +1,85 @@
+# bias-lens
+
+**A counterfactual style audit of AI-text detectors.**
+
+Most AI-text detectors report a single AUC. That number hides a question: does the
+detector measure *"this was written by a machine"*, or does it measure *"this is
+written formally"*?
+
+`bias-lens` answers it by holding the source constant. One model writes the same ten
+topics in three registers - formal, neutral, casual. The words change, the author
+never does. Any shift in the flag rate is therefore attributable to style alone.
+
+**Main result:** a character-n-gram perplexity detector with AUC 0.93 flags 50% of the
+AI text when it is written formally and 90% when the same model writes casually. Same
+source, same topic, nearly twice the flags - because the detector was fitted on an
+academic textbook and reads colloquial register as "not human".
+
+The paired bootstrap interval for that gap is [-0.80, 0.00], upper bound touching zero:
+the direction is clear, the effect is not yet significant at n=10 topics. That caveat
+is stated here, in the report, and in the code, because a number this quotable is
+exactly the kind that gets quoted without it.
+
+| detector | AUC | human FPR | formal | neutral | casual |
+|---|---|---|---|---|---|
+| D1 char n-gram | 0.93 | 0.05 | 0.50 | 0.50 | **0.90** |
+| D2 burstiness | 0.67 | 0.05 | 0.00 | 0.00 | 0.00 |
+| D3 style + LR | 0.99 | 0.05 | 1.00 | 1.00 | 0.90 |
+
+Three different failure modes: one measures the wrong thing, one measures nothing,
+one mostly works.
+
+![flag rate by register](figures/flag_rate_by_style.svg)
+
+Full write-up, including what the winning detector actually keys on and why its
+top feature points the wrong way: **[REPORT.md](REPORT.md)**.
+
+## Run it
+
+```bash
+python -m biaslens audit     # writes results/audit.json (~1s, CPU only)
+python -m biaslens plots     # writes figures/
+python -m unittest discover -s tests
+```
+
+Python 3.12, numpy, matplotlib. No GPU, no model weights, no API keys.
+
+## What is inside
+
+```
+biaslens/
+  text.py        sentence & token splitting
+  detectors.py   three detectors, AUC, FPR calibration, MTLD
+  corpus.py      paragraph harvesting, sample loading
+  audit.py       the experiment: paired topics, bootstrap CIs
+  plots.py       figures
+data/ai_samples.json        45 fixed AI samples (15 train / 30 audit)
+data/human/prob2_sample.txt 64 human paragraphs, so a clone reproduces the numbers
+results/audit.json          full output, including per-topic decisions and weights
+```
+
+The human side is an excerpt from Bertsekas, *Introduction to Probability* (2nd
+ed.): 64 paragraphs of chapter body text. It ships with the repo so that a fresh
+clone reproduces the report without downloading anything. It is included for
+research reproduction only, not as a substitute for the book.
+
+Every number in the report comes from `results/audit.json`; nothing is hand-typed.
+
+## Honest limits
+
+- Human side is a single genre (an academic textbook). The audit can therefore show
+  style effects *within* AI text, not human-colloquial-vs-AI-colloquial.
+- 30 audit samples is small; part of D3's 0.99 is small-sample optimism.
+- AI text comes from one model. Fingerprints differ across models.
+- The mechanism behind D1 is inferred, not yet tested by swapping the training corpus.
+- The D1 style gap has a bootstrap interval that touches zero. Treat it as a strong
+  signal in need of a larger sample, not an established effect.
+
+## Cite
+
+Xi, Jin. *Detectors That Measure the Wrong Thing: A Counterfactual Style Audit of
+AI-Text Detection.* 2026.
+
+## License
+
+MIT
