@@ -12,12 +12,15 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .corpus import load_ai, load_human
-from .detectors import (BurstinessDetector, CharNgramDetector, StyloLR,
-                        Threshold, calibrate, decide)
+import numpy as np
+
+from .corpus import load_ai
+from .detectors import (FEATURE_NAMES, BurstinessDetector, CharNgramDetector,
+                        StyloLR, Threshold, auc, calibrate, decide)
 
 ROOT = Path(__file__).resolve().parent.parent
-BOOKS = ROOT / "data" / "human"
+HUMAN_DIR = ROOT / "data" / "human"
+SAMPLE = HUMAN_DIR / "prob2_sample.txt"
 
 DROP = ("This book", "Library", "Cover", "Proof.", "Solution.", "Example.",
         "Contents", "Preface")
@@ -37,10 +40,24 @@ def dedup(segs: list[str]) -> list[str]:
 
 
 def load_human_pool() -> list[str]:
-    """One source, evenly strided across the document, no duplicates."""
+    """Human paragraphs.
+
+    The repo ships a 64-paragraph excerpt so that a fresh clone reproduces the
+    reported numbers without any download. The excerpt *is* the output of the
+    harvest call below, so both code paths yield the same paragraphs. If the full
+    book is present locally, harvest it instead.
+    """
     from .corpus import harvest
-    return dedup(harvest(BOOKS / "prob2.txt", 64, stride=4, skip_chars=12000,
-                         drop_prefixes=DROP))
+    if SAMPLE.exists():
+        raw = SAMPLE.read_text(encoding="utf-8")
+        segs = [b.strip().replace("\n", " ") for b in raw.split("\n\n")]
+        return [s for s in segs if s and not s.startswith("#")]
+    full = HUMAN_DIR / "prob2.txt"
+    if not full.exists():
+        raise FileNotFoundError(
+            "no human corpus: expected data/human/prob2_sample.txt (shipped) "
+            "or prob2.txt (full text)")
+    return dedup(harvest(full, 64, stride=4, skip_chars=12000, drop_prefixes=DROP))
 
 
 @dataclass
@@ -55,8 +72,13 @@ class AuditResult:
     gap_ci: tuple = (0.0, 0.0)
 
 
-def _paired_gap(rows: list[dict], s1: str = "formal", s2: str = "casual"):
-    """Paired by topic: formal minus casual flag rate, with a bootstrap interval."""
+def paired_gap(rows: list[dict], s1: str = "formal", s2: str = "casual"):
+    """Paired by topic: formal minus casual flag rate, with a bootstrap interval.
+
+    Pairing matters here. Because every topic contributes one formal and one
+    casual sample, the difference is computed within topic and only then
+    averaged, which removes topic difficulty from the comparison.
+    """
     by_topic: dict[str, dict] = {}
     for r in rows:
         by_topic.setdefault(r["topic"], {})[r["style"]] = 1.0 if r["flagged"] else 0.0
@@ -65,12 +87,8 @@ def _paired_gap(rows: list[dict], s1: str = "formal", s2: str = "casual"):
         return 0.0, 0.0, 0.0
     mean = sum(diffs) / len(diffs)
     import random
-    rng = random.Random(7)
-    boots = []
-    for _ in range(2000):
-        sample = [rng.choice(diffs) for _ in diffs]
-        boots.append(sum(sample) / len(sample))
-    boots.sort()
+    rng = random.Random(7)          # fixed seed: the interval must reproduce too
+    boots = sorted(sum(rng.choice(diffs) for _ in diffs) / len(diffs) for _ in range(2000))
     return mean, boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots))]
 
 
@@ -95,14 +113,12 @@ def build(seed: int = 0):
 
 
 def run(seed: int = 0) -> dict:
-    import numpy as np
-    from .detectors import FEATURE_NAMES, auc
-
     dets, thrs, h_train, h_calib, ai_train, audit = build(seed)
     results: list[AuditResult] = []
     detail = {}
 
     for det, thr in zip(dets, thrs):
+        # held-out AUC: humans that never touched the threshold, plus the audit set
         hs = np.array([det.score(t) for t in h_calib])
         as_ = np.array([det.score(x["text"]) for x in audit])
         y = np.r_[np.zeros(len(hs)), np.ones(len(as_))]
@@ -118,7 +134,7 @@ def run(seed: int = 0) -> dict:
             sub = [r for r in rows if r["style"] == st]
             tpr[st] = sum(r["flagged"] for r in sub) / len(sub) if sub else 0.0
 
-        mean, lo, hi = _paired_gap(rows)
+        mean, lo, hi = paired_gap(rows)
         results.append(AuditResult(det.name, thr, a, human_fpr, tpr, rows, mean, (lo, hi)))
         detail[det.name] = {
             "rows": rows,
@@ -155,7 +171,8 @@ def main() -> None:
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"wrote {out}")
-    print(f"\n{'detector':22s} {'AUC':>6s} {'FPR':>6s} {'formal':>7s} {'neutral':>8s} {'casual':>7s} {'gap':>7s}")
+    print(f"\n{'detector':22s} {'AUC':>6s} {'FPR':>6s} {'formal':>7s} "
+          f"{'neutral':>8s} {'casual':>7s} {'gap':>7s}")
     print("-" * 70)
     for d in res["detectors"]:
         t = d["tpr_by_style"]
