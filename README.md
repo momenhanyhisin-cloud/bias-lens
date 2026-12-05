@@ -1,5 +1,7 @@
 # bias-lens
 
+[![ci](https://github.com/momenhanyhisin-cloud/bias-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/momenhanyhisin-cloud/bias-lens/actions/workflows/ci.yml)
+
 **A counterfactual style audit of AI-text detectors.**
 
 Most AI-text detectors report a single AUC. That number hides a question: does the
