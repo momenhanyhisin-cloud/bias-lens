@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "bias-lens"
+abstract: "Tests whether a register classifier is measuring authorship or style. The released comparison is a pilot (n = 10) whose bootstrap interval touches zero."
+authors:
+  - family-names: Jin
+    given-names: Xi
+    orcid: "https://orcid.org/0009-0003-2131-501X"
+    affiliation: "Zhengzhou University"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/momenhanyhisin-cloud/bias-lens"
+keywords:
+  - register
+  - authorship
+  - evaluation
+  - pilot study

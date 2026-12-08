@@ -1,0 +1,23 @@
+{
+  "title": "bias-lens",
+  "description": "Tests whether a register classifier is measuring authorship or style. 40 unit tests, run in CI on every push. The released comparison is a pilot (n = 10) whose bootstrap interval touches zero; it is labelled a pilot on the record and no finding is claimed.",
+  "creators": [
+    {
+      "name": "Jin, Xi",
+      "orcid": "0009-0003-2131-501X",
+      "affiliation": "Zhengzhou University",
+      "type": "ProjectMember"
+    }
+  ],
+  "version": "0.1.0",
+  "access_right": "open",
+  "keywords": [
+    "register",
+    "authorship",
+    "evaluation",
+    "pilot study"
+  ],
+  "license": "mit",
+  "upload_type": "software",
+  "language": "eng"
+}
