@@ -93,6 +93,12 @@ registers, and why the bootstrap must resample topics — is in
 [`docs/proper-scoring-and-skill.md`](docs/proper-scoring-and-skill.md). It adds
 no measurement and changes no detector.
 
+A design note on **inductive bias and uncertainty** — why prior assumptions are
+not optional, how invariance/equivariance priors are written into architecture
+or loss, and why a low perplexity or high probability is not a confidence
+statement — is in [`docs/inductive-bias-and-uncertainty.md`](docs/inductive-bias-and-uncertainty.md).
+It proposes four reporting rules and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
