@@ -27,6 +27,24 @@ class TestSkillDiagnostic(unittest.TestCase):
         self.assertLessEqual(g["ci95"][0], g["estimate"] + 1e-9)
         self.assertGreaterEqual(g["ci95"][1], g["estimate"] - 1e-9)
 
+    def test_paired_evidence_is_exact_and_power_is_reported(self):
+        ev = self.res["paired_evidence"]
+        self.assertEqual(ev["n_topics"], 10)
+        self.assertTrue(ev["sign_flip_permutation"]["exact"])
+        self.assertEqual(ev["sign_flip_permutation"]["n_permutations"], 1024)
+        self.assertEqual(ev["sign_test"]["positive"] + ev["sign_test"]["negative"], 10)
+        self.assertIn("topics_for_80pct_power", ev)
+        self.assertEqual(len(ev["leave_one_out"]["estimates"]), 10)
+
+    def test_raw_flag_reference_is_descriptive_only(self):
+        ref = self.res["raw_flag_gap_reference"]
+        self.assertIn("descriptive", ref["note"])
+        self.assertEqual(ref["sign_test"]["negative"], 5)
+        self.assertEqual(ref["sign_test"]["positive"], 1)
+        self.assertEqual(ref["sign_test"]["zero"], 4)
+        self.assertEqual(ref["topics_for_80pct_power"], 24)
+        self.assertNotIn("tpr_by_style", self.res)
+
     def test_does_not_report_flag_rates(self):
         self.assertNotIn("tpr_by_style", self.res)
         self.assertEqual(len(self.res["per_topic"]), 30)

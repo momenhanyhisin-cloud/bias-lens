@@ -45,6 +45,91 @@
     ],
     "n_topics": 10
   },
+  "paired_evidence": {
+    "n_topics": 10,
+    "mean": 0.0066,
+    "sd": 0.0325,
+    "min": -0.0318,
+    "max": 0.0753,
+    "positive": 5,
+    "negative": 5,
+    "zero": 0,
+    "mde_80pct_at_current_n": 0.0288,
+    "topics_for_80pct_power": 191,
+    "power_note": "normal approximation, two-sided alpha .05, power .80",
+    "sign_test": {
+      "positive": 5,
+      "negative": 5,
+      "zero": 0,
+      "nonzero": 10,
+      "p_two_sided": 1.0
+    },
+    "sign_flip_permutation": {
+      "p_two_sided": 0.560547,
+      "n_permutations": 1024,
+      "exact": true
+    },
+    "leave_one_out": {
+      "estimates": [
+        0.0038,
+        0.0059,
+        0.0065,
+        0.0038,
+        0.0109,
+        0.0096,
+        0.0096,
+        0.0085,
+        0.0085,
+        -0.001
+      ],
+      "min": -0.001,
+      "max": 0.0109,
+      "sign_flip": true
+    }
+  },
+  "raw_flag_gap_reference": {
+    "note": "descriptive reference only; results/audit.json is unchanged",
+    "n_topics": 10,
+    "mean": -0.4,
+    "sd": 0.6992,
+    "min": -1.0,
+    "max": 1.0,
+    "positive": 1,
+    "negative": 5,
+    "zero": 4,
+    "mde_80pct_at_current_n": 0.6195,
+    "topics_for_80pct_power": 24,
+    "power_note": "normal approximation, two-sided alpha .05, power .80",
+    "sign_test": {
+      "positive": 1,
+      "negative": 5,
+      "zero": 4,
+      "nonzero": 6,
+      "p_two_sided": 0.21875
+    },
+    "sign_flip_permutation": {
+      "p_two_sided": 0.21875,
+      "n_permutations": 1024,
+      "exact": true
+    },
+    "leave_one_out": {
+      "estimates": [
+        -0.3333,
+        -0.4444,
+        -0.3333,
+        -0.3333,
+        -0.5556,
+        -0.3333,
+        -0.4444,
+        -0.4444,
+        -0.4444,
+        -0.3333
+      ],
+      "min": -0.5556,
+      "max": -0.3333,
+      "sign_flip": false
+    }
+  },
   "per_topic": [
     {"topic": "bilingual_education", "style": "formal", "nll_d1": 3.0224, "nll_unigram": 3.0107, "skill_d1": -0.0039},
     {"topic": "bilingual_education", "style": "neutral", "nll_d1": 3.0121, "nll_unigram": 2.9451, "skill_d1": -0.0227},
