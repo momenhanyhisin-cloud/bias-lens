@@ -133,14 +133,17 @@ informal writers and on writers whose register differs from the training corpus.
 6. Human corpus contains degenerate paragraphs (CV = 0.00; max CV 1.35) that are fatal to
    ratio-type scores; a production version should screen outliers first.
 7. Underpowered: D1 (and D3) style-gap intervals touch zero. Establishing the effect needs
-   ≥30 topics or multiple human corpus sources. We frame this as a pilot inviting replication.
+   a larger topic set or multiple human corpus sources. A normal-approximation planning
+   calculation on the observed paired differences puts 80% power at about 24 topics for the
+   raw D1 flag-rate gap and about 191 for the continuous skill diagnostic; we therefore
+   frame this as a pilot inviting replication rather than an established effect.
 
 ## 7 Reproducibility
 
 ```bash
 python -m biaslens audit    # writes results/audit.json
 python -m biaslens plots    # writes figures/
-python -m unittest discover -s tests   # 46 tests
+python -m unittest discover -s tests   # 48 tests
 ```
 
 Python 3.12, numpy, matplotlib; no GPU, no model weights, no API keys; full pipeline ~1 s on

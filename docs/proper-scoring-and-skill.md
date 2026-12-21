@@ -150,6 +150,32 @@ Three readings, all descriptive:
   much as about register. It does not license an authorship claim and does not
   replace D1.
 
+### 7.1 How fragile is the null? (added 2026-12-22)
+
+The same `results/skill.json` now records exact paired checks and a planning
+calculation, all computed from the same ten topics without resampling away the
+pairing:
+
+- **Exact sign-flip permutation test** over all 1,024 sign assignments:
+  two-sided p = 0.561.
+- **Exact sign test** on the ten non-zero skill differences: five positive,
+  five negative, two-sided p = 1.00.
+- **Leave-one-topic-out:** estimates range from −0.001 to +0.011; dropping the
+  largest positive topic (`sports_analytics`) flips the sign. The positive point
+  estimate is therefore not robust to a single topic.
+- **Planning, not results:** using the observed paired standard deviation
+  (0.0325) and a normal approximation (two-sided α = .05, power .80), the
+  current n = 10 design has a minimum detectable effect of about 0.029 skill
+  units. Detecting the observed +0.0066 would need roughly **191 paired
+  topics**. By contrast, the raw flag-rate gap (formal−casual = −0.40, sd 0.70)
+  would need roughly **24 paired topics** under the same approximation. That is
+  why the next study should enlarge the topic set and treat the raw flag-rate
+  contrast as primary, with the skill diagnostic secondary.
+
+The power numbers are normal-approximation planning aids; the flag-rate
+differences are discrete and the exact sign test above is the better small-n
+test. Neither changes the current audit or its flag rates.
+
 ## 8. What this note does not claim
 
 - D1 is not replaced, refitted or recalibrated; `results/audit.json` and the

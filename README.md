@@ -41,8 +41,7 @@ top feature points the wrong way: **[REPORT.md](REPORT.md)**.
 ```bash
 python -m biaslens audit     # writes results/audit.json (~1s, CPU only)
 python -m biaslens plots     # writes figures/
-python -m unittest discover -s tests    # 46 tests
-python -m biaslens skill                # optional D1 skill diagnostic -> results/skill.json
+python -m unittest discover -s tests
 ```
 
 Python 3.12, numpy, matplotlib. No GPU, no model weights, no API keys.
@@ -97,6 +96,12 @@ proposed diagnostic is implemented as `python -m biaslens skill` and writes
 unchanged. On the shipped excerpt, `skill_D1` is slightly negative in all three
 registers (−0.048 formal, −0.041 neutral, −0.054 casual), and the formal−casual
 skill gap is +0.007 with a 95% bootstrap interval of [−0.011, 0.026].
+An exact paired sign-flip test gives p = 0.561, a sign test gives p = 1.00, and
+leave-one-topic-out estimates range from −0.001 to +0.011 (sign flips when the
+largest positive topic is dropped). For planning the next sample, a normal
+approximation puts 80% power at about 24 paired topics for the raw flag-rate gap
+and about 191 for this continuous skill gap; these are sample-size estimates, not
+new data.
 
 A design note on **inductive bias and uncertainty** — why prior assumptions are
 not optional, how invariance/equivariance priors are written into architecture
