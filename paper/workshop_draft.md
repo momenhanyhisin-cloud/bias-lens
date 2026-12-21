@@ -140,7 +140,7 @@ informal writers and on writers whose register differs from the training corpus.
 ```bash
 python -m biaslens audit    # writes results/audit.json
 python -m biaslens plots    # writes figures/
-python -m unittest discover -s tests   # 40 tests
+python -m unittest discover -s tests   # 46 tests
 ```
 
 Python 3.12, numpy, matplotlib; no GPU, no model weights, no API keys; full pipeline ~1 s on
