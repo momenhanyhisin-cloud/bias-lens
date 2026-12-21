@@ -67,6 +67,10 @@ research reproduction only, not as a substitute for the book.
 
 Every number in the report comes from `results/audit.json`; nothing is hand-typed.
 
+The mathematical reading of the D1 score — mean negative log-likelihood, cross-entropy,
+and why that is not the same as a claim of authorship — is written up in
+[`docs/mathematical-basis.md`](docs/mathematical-basis.md).
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
