@@ -99,6 +99,14 @@ or loss, and why a low perplexity or high probability is not a confidence
 statement — is in [`docs/inductive-bias-and-uncertainty.md`](docs/inductive-bias-and-uncertainty.md).
 It proposes four reporting rules and adds no measurement.
 
+A design note on **temporal validity and lookahead bias** — why a date prompt does not remove training leakage, how year-specific ChronoBERT/ChronoGPT vintages are built and checked with date facts and neologisms, and why lower perplexity or newer data need not improve a downstream result — is in
+[`docs/temporal-validity-and-lookahead-bias.md`](docs/temporal-validity-and-lookahead-bias.md).
+It states a five-point reporting protocol (T1–T5) and adds no temporal detector.
+
+A reporting protocol on **estimator selection and probabilistic calibration** — MLE, Fisher information, the Delta method, Wald intervals, Bayes estimators and conjugate priors, MSE decomposition, Markov/Chebyshev, CLT and Berry–Esseen, and the difference between ECE and a proper score — is in
+[`docs/estimator-selection-and-probabilistic-calibration.md`](docs/estimator-selection-and-probabilistic-calibration.md).
+It adds no measurement and does not change any number in `REPORT.md`.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
