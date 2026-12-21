@@ -71,6 +71,11 @@ The mathematical reading of the D1 score — mean negative log-likelihood, cross
 and why that is not the same as a claim of authorship — is written up in
 [`docs/mathematical-basis.md`](docs/mathematical-basis.md).
 
+Why D1's form-layer statistic cannot license a sign-layer claim, and the one
+prediction that would falsify the authorship reading, is in
+[`docs/duality-of-patterning.md`](docs/duality-of-patterning.md). It adds no
+measurement and changes no detector.
+
 The claim–warrant boundary for any detector claim — what a score is and is not
 licensed to say, and why the unit of analysis changes the answer — is in
 [`docs/claim-warrant-gate.md`](docs/claim-warrant-gate.md).
