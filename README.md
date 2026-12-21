@@ -86,6 +86,13 @@ contamination, and why a register gap is not an authorship signal — are in
 
 A short design note on what agentic evaluation adds to the threat list — the object is model + harness, prompt/seed fragility, construct validity of behaviour, and synthetic-text risks — is in [`docs/agentic-evaluation-threats.md`](docs/agentic-evaluation-threats.md). It reports no new numbers.
 
+A note on **proper scoring rules and skill scores** — reading D1's mean
+negative log-likelihood as a log score (unbounded, tail-sensitive), a skill
+score against a character-unigram baseline so the score can travel across
+registers, and why the bootstrap must resample topics — is in
+[`docs/proper-scoring-and-skill.md`](docs/proper-scoring-and-skill.md). It adds
+no measurement and changes no detector.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
