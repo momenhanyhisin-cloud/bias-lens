@@ -71,6 +71,10 @@ The mathematical reading of the D1 score — mean negative log-likelihood, cross
 and why that is not the same as a claim of authorship — is written up in
 [`docs/mathematical-basis.md`](docs/mathematical-basis.md).
 
+The claim–warrant boundary for any detector claim — what a score is and is not
+licensed to say, and why the unit of analysis changes the answer — is in
+[`docs/claim-warrant-gate.md`](docs/claim-warrant-gate.md).
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
