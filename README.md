@@ -75,6 +75,10 @@ The claim–warrant boundary for any detector claim — what a score is and is n
 licensed to say, and why the unit of analysis changes the answer — is in
 [`docs/claim-warrant-gate.md`](docs/claim-warrant-gate.md).
 
+The measurement conditions for D1 — tokenisation, normalisation, test-set
+contamination, and why a register gap is not an authorship signal — are in
+[`docs/perplexity-construct.md`](docs/perplexity-construct.md).
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
