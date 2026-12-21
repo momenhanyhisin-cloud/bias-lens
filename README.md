@@ -79,6 +79,8 @@ The measurement conditions for D1 — tokenisation, normalisation, test-set
 contamination, and why a register gap is not an authorship signal — are in
 [`docs/perplexity-construct.md`](docs/perplexity-construct.md).
 
+A short design note on what agentic evaluation adds to the threat list — the object is model + harness, prompt/seed fragility, construct validity of behaviour, and synthetic-text risks — is in [`docs/agentic-evaluation-threats.md`](docs/agentic-evaluation-threats.md). It reports no new numbers.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
