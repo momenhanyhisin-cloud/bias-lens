@@ -1,8 +1,9 @@
 # D1 is a log score: bounded scores, skill, and dependence
 
 Status: design note. It re-describes the D1 score in the vocabulary of proper
-scoring rules and proposes two reporting changes. It adds no measurement, no
-detector and no number.
+scoring rules and proposes two reporting changes. Proposal B1 is implemented as
+a separate diagnostic (`python -m biaslens skill`, `results/skill.json`); its
+numbers are reported in section 7 and do not change `results/audit.json`.
 
 Source: Hyndman & Athanasopoulos, *Forecasting: Principles and Practice*, 3rd ed.,
 Chinese translation (372 pp., PDF; preface: online edition updated 2026-11-19,
@@ -67,9 +68,8 @@ unigram. The unigram baseline absorbs the average hardness of the vocabulary, so
 the remainder is closer to a pure "distance from the reference" — the register
 gap the audit is about.
 
-This is a proposal, not a result. Whether the formal/casual gap of 0.50 → 0.90
-survives the change of scale is a computation to do, and it may not: the
-conclusion might stay, shrink, or move. Nothing here predicts which.
+This was a proposal; the computation is reported in section 7. It did not
+preserve the raw formal/casual gap as a clear skill gap.
 
 ## 4. Dependence and the bootstrap interval that touches zero
 
@@ -117,9 +117,44 @@ Mapping. If any paragraph is dropped as anomalous (a table pasted as text, an
 OCR artefact), report the audit with and without it. A paragraph that is the
 only source of a gap is a finding, not dirt.
 
-## 7. What this note does not claim
+## 7. What the B1 diagnostic found (2026-12-22)
 
-- D1 is not replaced, refitted or recalibrated; no number is recomputed.
+Proposal B1 is now implemented as `python -m biaslens skill`, writing
+`results/skill.json`. It fits a character-unigram model on the same human
+training split as D1 (44 paragraphs, same lower-casing and whitespace
+normalisation, alpha 0.1) and evaluates the 30 held-out audit paragraphs.
+`results/audit.json` and every flag rate are unchanged.
+
+| Style | mean NLL D1 | mean NLL unigram | `skill_D1` |
+|---|---:|---:|---:|
+| formal | 3.1430 | 3.0001 | −0.0477 |
+| neutral | 3.0929 | 2.9708 | −0.0411 |
+| casual | 3.2093 | 3.0443 | −0.0542 |
+
+Three readings, all descriptive:
+
+- **Skill is slightly negative in every register.** On these paragraphs the
+  5-character model is worse than letter frequencies, by about 0.04–0.05 of
+  the unigram loss. D1's held-out AUC of 0.93 therefore comes from *relative*
+  ordering between human and AI text, not from the n-gram model being a better
+  absolute predictor of these registers than a unigram. The heavy-tail warning
+  in section 2 is visible: mean NLL is 3.09–3.21 while the per-character median
+  is 4.22 for D1 and 2.86 for the unigram.
+- **The formal–casual skill gap is +0.0066, 95% bootstrap CI [−0.0108, 0.0264]**
+  (paired by topic, 10 topics, seed 7). It crosses zero. The raw audit's flag-rate
+  gap (formal 0.50 vs casual 0.90 for D1) does not reappear as a clear gap once
+  both scores are put on the unigram scale; the skill ordering is slightly the
+  other way (formal less negative than casual), but the interval includes zero.
+- **No conclusion is upgraded.** This is one diagnostic on ten topics; a skill
+  difference near zero with n = 10 is a statement about sample size at least as
+  much as about register. It does not license an authorship claim and does not
+  replace D1.
+
+## 8. What this note does not claim
+
+- D1 is not replaced, refitted or recalibrated; `results/audit.json` and the
+  reported flag rates are unchanged. The skill diagnostic is reported separately
+  in `results/skill.json`.
 - Skill relative to a unigram baseline does not turn D1 into a probability, nor
   license an authorship claim. That boundary is in
   `docs/duality-of-patterning.md` and `docs/perplexity-construct.md`.

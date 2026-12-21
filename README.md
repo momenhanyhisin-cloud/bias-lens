@@ -41,7 +41,8 @@ top feature points the wrong way: **[REPORT.md](REPORT.md)**.
 ```bash
 python -m biaslens audit     # writes results/audit.json (~1s, CPU only)
 python -m biaslens plots     # writes figures/
-python -m unittest discover -s tests
+python -m unittest discover -s tests    # 46 tests
+python -m biaslens skill                # optional D1 skill diagnostic -> results/skill.json
 ```
 
 Python 3.12, numpy, matplotlib. No GPU, no model weights, no API keys.
@@ -90,8 +91,12 @@ A note on **proper scoring rules and skill scores** — reading D1's mean
 negative log-likelihood as a log score (unbounded, tail-sensitive), a skill
 score against a character-unigram baseline so the score can travel across
 registers, and why the bootstrap must resample topics — is in
-[`docs/proper-scoring-and-skill.md`](docs/proper-scoring-and-skill.md). It adds
-no measurement and changes no detector.
+[`docs/proper-scoring-and-skill.md`](docs/proper-scoring-and-skill.md). The
+proposed diagnostic is implemented as `python -m biaslens skill` and writes
+`results/skill.json`; it leaves `results/audit.json` and all flag rates
+unchanged. On the shipped excerpt, `skill_D1` is slightly negative in all three
+registers (−0.048 formal, −0.041 neutral, −0.054 casual), and the formal−casual
+skill gap is +0.007 with a 95% bootstrap interval of [−0.011, 0.026].
 
 A design note on **inductive bias and uncertainty** — why prior assumptions are
 not optional, how invariance/equivariance priors are written into architecture

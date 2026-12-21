@@ -1,0 +1,80 @@
+{
+  "definition": "skill_D1(text) = 1 - NLL_D1(text) / NLL_unigram(text)",
+  "status": "diagnostic; does not change results/audit.json or flag rates",
+  "reference_corpus": {
+    "name": "human training split of data/human/prob2_sample.txt (first 70%)",
+    "n_texts": 44
+  },
+  "smoothing": {
+    "d1_n": 5,
+    "d1_alpha": 0.1,
+    "unigram_alpha": 0.1
+  },
+  "n_audit": 30,
+  "by_style": {
+    "formal": {
+      "n": 10,
+      "nll_d1_mean": 3.143,
+      "nll_unigram_mean": 3.0001,
+      "skill_d1": -0.0477,
+      "nll_d1_median_char": 4.2195,
+      "nll_unigram_median_char": 2.8647
+    },
+    "neutral": {
+      "n": 10,
+      "nll_d1_mean": 3.0929,
+      "nll_unigram_mean": 2.9708,
+      "skill_d1": -0.0411,
+      "nll_d1_median_char": 4.2195,
+      "nll_unigram_median_char": 2.8647
+    },
+    "casual": {
+      "n": 10,
+      "nll_d1_mean": 3.2093,
+      "nll_unigram_mean": 3.0443,
+      "skill_d1": -0.0542,
+      "nll_d1_median_char": 4.2195,
+      "nll_unigram_median_char": 2.8647
+    }
+  },
+  "skill_gap_formal_minus_casual": {
+    "estimate": 0.0066,
+    "ci95": [
+      -0.0108,
+      0.0264
+    ],
+    "n_topics": 10
+  },
+  "per_topic": [
+    {"topic": "bilingual_education", "style": "formal", "nll_d1": 3.0224, "nll_unigram": 3.0107, "skill_d1": -0.0039},
+    {"topic": "bilingual_education", "style": "neutral", "nll_d1": 3.0121, "nll_unigram": 2.9451, "skill_d1": -0.0227},
+    {"topic": "bilingual_education", "style": "casual", "nll_d1": 3.0924, "nll_unigram": 2.9864, "skill_d1": -0.0355},
+    {"topic": "open_source", "style": "formal", "nll_d1": 3.3221, "nll_unigram": 3.0229, "skill_d1": -0.099},
+    {"topic": "open_source", "style": "neutral", "nll_d1": 3.2358, "nll_unigram": 3.0055, "skill_d1": -0.0766},
+    {"topic": "open_source", "style": "casual", "nll_d1": 3.2399, "nll_unigram": 3.0045, "skill_d1": -0.0784},
+    {"topic": "climate_policy", "style": "formal", "nll_d1": 3.4323, "nll_unigram": 3.0023, "skill_d1": -0.1432},
+    {"topic": "climate_policy", "style": "neutral", "nll_d1": 3.2741, "nll_unigram": 2.9783, "skill_d1": -0.0993},
+    {"topic": "climate_policy", "style": "casual", "nll_d1": 3.5127, "nll_unigram": 3.0381, "skill_d1": -0.1562},
+    {"topic": "social_media_teens", "style": "formal", "nll_d1": 3.1267, "nll_unigram": 3.0014, "skill_d1": -0.0417},
+    {"topic": "social_media_teens", "style": "neutral", "nll_d1": 3.1538, "nll_unigram": 2.9633, "skill_d1": -0.0643},
+    {"topic": "social_media_teens", "style": "casual", "nll_d1": 3.1027, "nll_unigram": 3.0083, "skill_d1": -0.0314},
+    {"topic": "remote_work", "style": "formal", "nll_d1": 3.2473, "nll_unigram": 3.0358, "skill_d1": -0.0697},
+    {"topic": "remote_work", "style": "neutral", "nll_d1": 3.1949, "nll_unigram": 2.9755, "skill_d1": -0.0737},
+    {"topic": "remote_work", "style": "casual", "nll_d1": 3.3196, "nll_unigram": 3.1337, "skill_d1": -0.0594},
+    {"topic": "museum_digitisation", "style": "formal", "nll_d1": 3.0696, "nll_unigram": 2.9538, "skill_d1": -0.0392},
+    {"topic": "museum_digitisation", "style": "neutral", "nll_d1": 3.0825, "nll_unigram": 2.9548, "skill_d1": -0.0432},
+    {"topic": "museum_digitisation", "style": "casual", "nll_d1": 3.1219, "nll_unigram": 3.0631, "skill_d1": -0.0192},
+    {"topic": "medical_imaging_ai", "style": "formal", "nll_d1": 3.1886, "nll_unigram": 3.0006, "skill_d1": -0.0627},
+    {"topic": "medical_imaging_ai", "style": "neutral", "nll_d1": 2.9811, "nll_unigram": 2.895, "skill_d1": -0.0297},
+    {"topic": "medical_imaging_ai", "style": "casual", "nll_d1": 3.0106, "nll_unigram": 2.9203, "skill_d1": -0.0309},
+    {"topic": "library_role", "style": "formal", "nll_d1": 3.0609, "nll_unigram": 3.0145, "skill_d1": -0.0154},
+    {"topic": "library_role", "style": "neutral", "nll_d1": 3.0992, "nll_unigram": 3.0167, "skill_d1": -0.0273},
+    {"topic": "library_role", "style": "casual", "nll_d1": 3.2665, "nll_unigram": 3.1186, "skill_d1": -0.0474},
+    {"topic": "sports_analytics", "style": "formal", "nll_d1": 2.917, "nll_unigram": 2.9918, "skill_d1": 0.025},
+    {"topic": "sports_analytics", "style": "neutral", "nll_d1": 2.8853, "nll_unigram": 3.0139, "skill_d1": 0.0426},
+    {"topic": "sports_analytics", "style": "casual", "nll_d1": 3.2538, "nll_unigram": 3.098, "skill_d1": -0.0503},
+    {"topic": "language_loss", "style": "formal", "nll_d1": 3.0434, "nll_unigram": 2.967, "skill_d1": -0.0258},
+    {"topic": "language_loss", "style": "neutral", "nll_d1": 3.0104, "nll_unigram": 2.9598, "skill_d1": -0.0171},
+    {"topic": "language_loss", "style": "casual", "nll_d1": 3.1733, "nll_unigram": 3.0722, "skill_d1": -0.0329}
+  ]
+}

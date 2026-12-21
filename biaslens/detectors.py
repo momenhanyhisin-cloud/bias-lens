@@ -75,20 +75,24 @@ class CharNgramDetector:
                 self.contexts[g[:-1]] += 1
         return self
 
-    def score(self, text: str) -> float:
+    def per_char_nlls(self, text: str) -> list[float]:
+        """Negative log-likelihood for each predicted character (ngram step)."""
         if not self.vocab:
             raise RuntimeError("CharNgramDetector.score() called before fit()")
         s = " " + " ".join(text.lower().split()) + " "
         V = max(len(self.vocab), 1)
-        total, n = 0.0, 0
+        out: list[float] = []
         for i in range(len(s) - self.n + 1):
             g = s[i:i + self.n]
             p = (self.counts[g] + self.alpha) / (self.contexts[g[:-1]] + self.alpha * V)
-            total += math.log(p)
-            n += 1
-        if n == 0:
+            out.append(-math.log(p))
+        return out
+
+    def score(self, text: str) -> float:
+        vals = self.per_char_nlls(text)
+        if not vals:
             return 0.0
-        return -total / n
+        return sum(vals) / len(vals)
 
 
 class BurstinessDetector:

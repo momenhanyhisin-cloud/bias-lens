@@ -1,4 +1,4 @@
-"""CLI: python -m biaslens <audit|plots|score>."""
+"""CLI: python -m biaslens <audit|plots|score|skill>."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("audit", help="run the audit and write results/audit.json")
     sub.add_parser("plots", help="render figures to figures/")
+    sub.add_parser("skill", help="report D1 skill against a char-unigram baseline")
 
     sc = sub.add_parser("score", help="score one text with all three detectors")
     sc.add_argument("text", nargs="?", help="text to score; omit to read stdin")
@@ -28,6 +29,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "plots":
         from .plots import main as run
+        run()
+        return 0
+
+    if args.cmd == "skill":
+        from .skill import main as run
         run()
         return 0
 
