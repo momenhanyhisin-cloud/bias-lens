@@ -1,0 +1,26 @@
+{
+  "files": {
+    "REPORT.md": {
+      "bytes": 13469,
+      "sha256": "847c373448c7a5c3ca8955ac3abf7ed122cb0fd1db11696b640138fd9a3843e5"
+    },
+    "data/ai_samples.json": {
+      "bytes": 23682,
+      "sha256": "4f571c4b76df75a31ce4263098f40c157a8a51d797936d611d479e9059ffec17"
+    },
+    "data/human/prob2_sample.txt": {
+      "bytes": 26675,
+      "sha256": "8ed7f27b1ebca7e6f1d9db27ae9fcd2f0e4ecdf1ef87c8f3e8664cba4a4d0a33"
+    },
+    "results/audit.json": {
+      "bytes": 6514,
+      "sha256": "3ba9dddff47fd71b5907139a6f0ef61af56e89030677a5a5951369efe254827e"
+    }
+  },
+  "missing_optional": [],
+  "numpy": "1.26.4",
+  "package_version": "0.1.0",
+  "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+  "python": "3.12.11",
+  "schema": "biaslens.manifest.v1"
+}

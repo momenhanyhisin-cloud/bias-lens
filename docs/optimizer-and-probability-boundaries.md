@@ -81,3 +81,13 @@ different temperature or optimizer state, not better calibration.
 Items 1–5 are provenance questions. Item 6 is the claim–warrant gate already
 used elsewhere in this repository; this note only lists the optimizer-specific
 facts that make a detector score reproducible.
+
+## 7. Implemented: `manifest`
+
+`python -m biaslens manifest` writes `results/manifest.json` with SHA-256
+digests and byte sizes for `results/audit.json`, `data/ai_samples.json`,
+`data/human/prob2_sample.txt` and `REPORT.md`, plus Python, platform and numpy
+versions. `python -m biaslens manifest --check results/manifest.json` re-hashes
+those files and exits 1 on a mismatch. Missing optional files are listed under
+`missing_optional` rather than invented. This records which files a report was
+built from; it does not by itself prove cross-machine reproducibility.

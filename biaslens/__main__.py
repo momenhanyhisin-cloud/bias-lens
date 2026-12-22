@@ -16,6 +16,11 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("plots", help="render figures to figures/")
     sub.add_parser("skill", help="report D1 skill against a char-unigram baseline")
 
+    mf = sub.add_parser("manifest", help="write or verify results/manifest.json")
+    mf.add_argument("--root", default=".")
+    mf.add_argument("--out", default="results/manifest.json")
+    mf.add_argument("--check")
+
     sc = sub.add_parser("score", help="score one text with all three detectors")
     sc.add_argument("text", nargs="?", help="text to score; omit to read stdin")
     sc.add_argument("--json", action="store_true", help="emit JSON instead of a table")
@@ -36,6 +41,10 @@ def main(argv: list[str] | None = None) -> int:
         from .skill import main as run
         run()
         return 0
+
+    if args.cmd == "manifest":
+        from .manifest import main as run
+        return run(["--root", args.root, "--out", args.out] + (["--check", args.check] if args.check else []))
 
     if args.cmd == "score":
         from .audit import build
