@@ -71,8 +71,10 @@ The mathematical reading of the D1 score — mean negative log-likelihood, cross
 and why that is not the same as a claim of authorship — is written up in
 [`docs/mathematical-basis.md`](docs/mathematical-basis.md).
 
-Why D1's form-layer statistic cannot license a sign-layer claim, and the one
-prediction that would falsify the authorship reading, is in
+Correction (2026-12-22): the fifth edition of Yè & Xú deletes duality of
+patterning, and a Chinese character is a morpheme-level sound–meaning unit, not
+a form-only unit. The earlier form/sign framing of D1 is withdrawn; what remains
+is a construct-validity gap, stated in
 [`docs/duality-of-patterning.md`](docs/duality-of-patterning.md). It adds no
 measurement and changes no detector.
 
