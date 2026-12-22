@@ -41,6 +41,8 @@ top feature points the wrong way: **[REPORT.md](REPORT.md)**.
 ```bash
 python -m biaslens audit     # writes results/audit.json (~1s, CPU only)
 python -m biaslens plots     # writes figures/
+python -m biaslens manifest  # writes results/manifest.json (file hashes + versions)
+python -m biaslens manifest --check results/manifest.json
 python -m unittest discover -s tests
 ```
 
