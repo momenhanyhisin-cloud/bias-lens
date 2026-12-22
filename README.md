@@ -119,6 +119,8 @@ A reporting protocol on **estimator selection and probabilistic calibration** �
 [`docs/estimator-selection-and-probabilistic-calibration.md`](docs/estimator-selection-and-probabilistic-calibration.md).
 It adds no measurement and does not change any number in `REPORT.md`.
 
+A checklist on **optimizer state and probability bounds** — why a lower training loss is not a validity result, how train/eval switches and running statistics change the same weights, and which reporting fields make a detector score reproducible — is in [`docs/optimizer-and-probability-boundaries.md`](docs/optimizer-and-probability-boundaries.md). It states six reading questions and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
