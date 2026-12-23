@@ -125,6 +125,8 @@ A checklist on **optimizer state and probability bounds** — why a lower traini
 
 A checklist on **model complexity, mixtures and evaluation boundaries** — why pooled rates need a stratum table, how a selected maximum inflates a p-value, why a 9:1 class ratio makes accuracy misleading, and why a GMM component is not a bias category — is in [`docs/model-complexity-mixtures-and-evaluation-boundaries.md`](docs/model-complexity-mixtures-and-evaluation-boundaries.md). It proposes B-ML1–B-ML6 and adds no measurement.
 
+A checklist on **training and evaluation leakage in detector audits** — why preprocessing statistics must be fit on the training split only, why repeated test-set selection inflates a reported score, how train/eval mode, class imbalance, double descent and decoding settings change what a detector number means — is in [`docs/training-leakage-and-decoding-boundaries.md`](docs/training-leakage-and-decoding-boundaries.md). It proposes B-DL1–B-DL6 and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
