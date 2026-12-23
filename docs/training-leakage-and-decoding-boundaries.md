@@ -1,6 +1,6 @@
 # Training and evaluation leakage in detector audits
 
-A design and reporting checklist, 2026-12-23. It is grounded in *Dive into Deep Learning* (2nd ed., 2026), units K822–K933, and adds **no measurement** to bias-lens. The existing detector results, thresholds and D1–D3 scores are unchanged.
+A design and reporting checklist, 2026-12-23. It is grounded in *Dive into Deep Learning* (2nd ed., 2026), units K822–K934, and adds **no measurement** to bias-lens. The existing detector results, thresholds and D1–D3 scores are unchanged.
 
 A detector is a trained classifier before it is an instrument. Its reported score can be inflated or deflated by the same training hygiene that affects any classifier. This note lists six places where an AI-text detector audit can go wrong, and the fields a reader needs in order to check them.
 
@@ -10,7 +10,7 @@ The scaler, imputer, tokenizer, BPE vocabulary, feature selector and threshold a
 
 ## B-DL2 — Model selection is not a free step
 
-If ten variants or ten thresholds are compared on the test set, the best reported score is a selected maximum. D2L makes the separation explicit: training fits parameters, validation selects, test is reported once (K827; p. 201). A detector audit that reports a single score should also report how many configurations were tried, how they were ranked, whether the test set was touched during selection, and the search budget for hyperparameters (D2L K791; p. 3052). If the test set has already been used for decisions, call it a validation result.
+If ten variants or ten thresholds are compared on the test set, the best reported score is a selected maximum. D2L makes the separation explicit: training fits parameters, validation selects, test is reported once (K827; p. 201). A detector audit that reports a single score should also report how many configurations were tried, how they were ranked, whether the test set was touched during selection, and the search budget for hyperparameters (D2L K929; p. 3052). If the test set has already been used for decisions, call it a validation result.
 
 ## B-DL3 — Training mode and evaluation mode are different models
 
@@ -18,7 +18,7 @@ Dropout is on during training and off at inference; batch normalization uses bat
 
 ## B-DL4 — Accuracy hides class imbalance and miscalibration
 
-D2L's worked example is a 1% prevalence task where a predictor that calls every case negative reaches 99% accuracy while missing every positive case (p. 248). A detector audit should report the base rate, sensitivity and specificity at the operating threshold, precision at a fixed false-positive rate, and a calibration summary (ECE, Brier) alongside any overall accuracy or AUROC. Calibration is not a ranking property; a model can rank well and still output probabilities that are far from frequencies (D2L K920–K921; pp. 2444, 2498). The existing D1–D3 scores should not be read as calibrated probabilities unless that is stated.
+D2L's worked example is a 1% prevalence task where a predictor that calls every case negative reaches 99% accuracy while missing every positive case (p. 248). A detector audit should report the base rate, sensitivity and specificity at the operating threshold, precision at a fixed false-positive rate, and a calibration summary (ECE, Brier) alongside any overall accuracy or AUROC. Calibration is not a ranking property; a model can rank well and still output probabilities that are far from frequencies (D2L pp. 248–252; exponential-family and MLE background in K920–K921). The existing D1–D3 scores should not be read as calibrated probabilities unless that is stated.
 
 ## B-DL5 — Double descent means "smaller is safer" is not a valid audit rule
 
