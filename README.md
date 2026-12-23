@@ -123,6 +123,8 @@ It adds no measurement and does not change any number in `REPORT.md`.
 
 A checklist on **optimizer state and probability bounds** — why a lower training loss is not a validity result, how train/eval switches and running statistics change the same weights, and which reporting fields make a detector score reproducible — is in [`docs/optimizer-and-probability-boundaries.md`](docs/optimizer-and-probability-boundaries.md). It states six reading questions and adds no measurement.
 
+A checklist on **model complexity, mixtures and evaluation boundaries** — why pooled rates need a stratum table, how a selected maximum inflates a p-value, why a 9:1 class ratio makes accuracy misleading, and why a GMM component is not a bias category — is in [`docs/model-complexity-mixtures-and-evaluation-boundaries.md`](docs/model-complexity-mixtures-and-evaluation-boundaries.md). It proposes B-ML1–B-ML6 and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
