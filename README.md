@@ -129,6 +129,8 @@ A checklist on **training and evaluation leakage in detector audits** — why pr
 
 A note on **symmetry, invariants and relabeling** — why a group action (such as Weyl reflections) must be declared before calling a score invariant, why weights depend on the chosen Cartan basis while characters do not, and why small strata are the analogue of the four Chevalley–Dickson exceptions — is in [`docs/symmetry-invariants-and-relabeling-boundaries.md`](docs/symmetry-invariants-and-relabeling-boundaries.md). It proposes B-SYM1–B-SYM4 and adds no measurement.
 
+A note on **sample complexity and generalization claims** — why a sample statistic, a confidence interval, a power estimate and a PAC/VC bound are different objects, why paired topics are not i.i.d. rows, and what a report must state before saying a result "generalizes" — is in [`docs/sample-complexity-and-generalization-claims.md`](docs/sample-complexity-and-generalization-claims.md). It proposes B-SC1–B-SC4 and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
