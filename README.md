@@ -131,6 +131,8 @@ A note on **symmetry, invariants and relabeling** — why a group action (such a
 
 A note on **sample complexity and generalization claims** — why a sample statistic, a confidence interval, a power estimate and a PAC/VC bound are different objects, why paired topics are not i.i.d. rows, and what a report must state before saying a result "generalizes" — is in [`docs/sample-complexity-and-generalization-claims.md`](docs/sample-complexity-and-generalization-claims.md). It proposes B-SC1–B-SC4 and adds no measurement.
 
+A checklist on **flexibility, stability and certificate boundaries** — how capacity and selection interact, why a single-unit replacement stability bound is not the same as refitting or small topic shifts, what interpolation and over-parameterization change in a reported gap, and what kind of certificate a number is — is in [`docs/flexibility-stability-and-certificate-boundaries.md`](docs/flexibility-stability-and-certificate-boundaries.md). It proposes B-FS1–B-FS4 and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
