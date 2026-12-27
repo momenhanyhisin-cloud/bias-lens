@@ -127,6 +127,8 @@ A checklist on **model complexity, mixtures and evaluation boundaries** — why 
 
 A checklist on **training and evaluation leakage in detector audits** — why preprocessing statistics must be fit on the training split only, why repeated test-set selection inflates a reported score, how train/eval mode, class imbalance, double descent and decoding settings change what a detector number means — is in [`docs/training-leakage-and-decoding-boundaries.md`](docs/training-leakage-and-decoding-boundaries.md). It proposes B-DL1–B-DL6 and adds no measurement.
 
+A note on **symmetry, invariants and relabeling** — why a group action (such as Weyl reflections) must be declared before calling a score invariant, why weights depend on the chosen Cartan basis while characters do not, and why small strata are the analogue of the four Chevalley–Dickson exceptions — is in [`docs/symmetry-invariants-and-relabeling-boundaries.md`](docs/symmetry-invariants-and-relabeling-boundaries.md). It proposes B-SYM1–B-SYM4 and adds no measurement.
+
 ## Honest limits
 
 - Human side is a single genre (an academic textbook). The audit can therefore show
